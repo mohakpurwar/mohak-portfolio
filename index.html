@@ -9,24 +9,29 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#000" />
   <meta name="description"
-    content="Mohak Purwar | Portfolio, Visit and know about me & my projects/designs. I value simple content structure, clean design patterns, and thoughtful interactions." />
+    content="Mohak Purwar, Software Engineer at Bank of America. Full-stack projects in React, Next.js, Node.js and Python. Hiring, or just want to connect? Say hi." />
   <meta name="keywords"
-    content="mohak purwar" />
+    content="mohak purwar, software engineer, full stack developer, react, next.js, node.js, portfolio" />
   <meta name="author" content="Mohak Purwar" />
-  <meta property="og:image" content="" />
+  <link rel="canonical" href="https://mohakpurwar.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://mohakpurwar.vercel.app/src/jpg/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mohak Purwar portfolio: I design and code for myself." />
   <meta property="og:title" content="Mohak Purwar | Portfolio" />
   <meta property="og:description"
-    content="Hi! My name is Mohak. I'm a web developer and digital visual artist. Visit and know about me & my projects/designs. I value simple content structure, clean design patterns, and thoughtful interactions." />
+    content="Hi! I'm Mohak, a Software Engineer at Bank of America. See my full-stack projects, then tell me if you're hiring or just want to connect." />
 
-  <meta property="og:url" content="https://mohakpurwar.site" />
+  <meta property="og:url" content="https://mohakpurwar.vercel.app/" />
   <meta property="og:site_name" content="Mohak Purwar Portfolio" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@Mohak_Purwar07" />
+  <meta name="twitter:site" content="@MohakPurwar" />
   <meta name="twitter:title" content="Mohak Purwar | Portfolio" />
   <meta name="twitter:description"
-  content="Hi! My name is Mohak. I'm a web developer and digital visual artist. Visit and know about me & my projects/designs. I value simple content structure, clean design patterns, and thoughtful interactions." />
-  <meta name="twitter:image" content="" />
+  content="Hi! I'm Mohak, a Software Engineer at Bank of America. See my full-stack projects, then tell me if you're hiring or just want to connect." />
+  <meta name="twitter:image" content="https://mohakpurwar.vercel.app/src/jpg/og-preview.jpg" />
   <title>Mohak Purwar | Portfolio</title>
   <link rel="icon" type="image/x-icon" href="src/png/main-favicon.png" />
   <!-- aos cdn -->
@@ -36,9 +41,10 @@
   <!-- google fonts-->
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Passions+Conflict&family=Orbitron&family=Fira+Code&family=Six+Caps" />
+</head>
 
 <body class="body">
-  <audio loop="" id="audioPlayer" style="display: none">
+  <audio loop="" id="audioPlayer" preload="none" style="display: none">
     <source src="src/mp3/preloader.mp3" type="audio/mp3" />
   </audio>
   <div id="preloader"></div>
@@ -57,27 +63,33 @@
       </div>
       <div class="navbar-tabs" id="navbar-tabs">
         <ul class="navbar-tabs-ul">
-          <li class="home activeThistab" class="navbar-tabs-li" data-aos="fade-down" data-aos-delay="100">
+          <li class="navbar-tabs-li home activeThistab" data-aos="fade-down" data-aos-delay="100">
             <a href="#home" tabindex="0" aria-label="Home menu button">
               &#60;/Home&#62;
             </a>
           </li>
 
-          <li class="about" class="navbar-tabs-li" data-aos="fade-down" data-aos-delay="300">
+          <li class="navbar-tabs-li about" data-aos="fade-down" data-aos-delay="300">
             <a href="#about" aria-label="about menu button">
               &#60;/AboutMe&#62;
             </a>
           </li>
 
-          <li class="skills" class="navbar-tabs-li" data-aos="fade-down" data-aos-delay="500">
+          <li class="navbar-tabs-li skills" data-aos="fade-down" data-aos-delay="500">
             <a href="#skills" aria-label="skills menu button">
               &#60;/Skills&#62;
             </a>
           </li>
 
-          <li class="projects" class="navbar-tabs-li" data-aos="fade-down" data-aos-delay="700">
+          <li class="navbar-tabs-li projects" data-aos="fade-down" data-aos-delay="700">
             <a href="#projects" aria-label="projects menu button">
               &#60;/Projects&#62;
+            </a>
+          </li>
+
+          <li class="navbar-tabs-li contact" data-aos="fade-down" data-aos-delay="900">
+            <a href="#contact" aria-label="contact menu button">
+              &#60;/Contact&#62;
             </a>
           </li>
         </ul>
@@ -120,6 +132,11 @@
         <li id="projects-mobile-tab" class="mobile-navbar-tabs-li projects" onclick="hidemenubyli()">
           <a href="#projects" tabindex="0" aria-label="projects menu button">
             &#60;/Projects&#62;
+          </a>
+        </li>
+        <li id="contact-mobile-tab" class="mobile-navbar-tabs-li contact" onclick="hidemenubyli()">
+          <a href="#contact" tabindex="0" aria-label="contact menu button">
+            &#60;/Contact&#62;
           </a>
         </li>
       </ul>
@@ -205,7 +222,7 @@
           thoughtful interactions.
         </p>
         <div class="contact-btn-div" data-aos="fade-up" data-aos-delay="800">
-          <a href="mailto:mohakpurwar72@gmail.com" tabindex="-1">
+          <a href="#contact" tabindex="-1">
             <button class="letsTalkBtn">
               <p class="letsTalkBtn-text">Let's Talk!</p>
               <span class="letsTalkBtn-BG"></span>
@@ -393,15 +410,21 @@
         </div>
         <div class="project-boxes-div">
           <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box project-box2" id="project-box2">
+            <div class="project-box project-box2">
               <div class="info-div">
-                <img src="src/svg/ff-logo.svg" alt="atomic asher website favicon" class="faviconforProject" />
+                <img src="src/svg/ff-logo.svg" alt="Fleet Fetch logo" class="faviconforProject" />
                 <article class="ProjectHeading">Fleet Fetch Official Website</article>
                 <p class="ProjectDescription">
                   Fleet Fetch: Essential delivery and quick commerce services tailored for remote campuses, featuring minimal fees.
                 </p>
+                <ul class="tech-chips" aria-label="Tech stack">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>ScrollReveal</li>
+                </ul>
                 <div class="project-buttons">
-                  <a href="https://fleetfetch.in" target="_blank" class="cta"
+                  <a href="https://fleetfetch.in" target="_blank" rel="noopener" class="cta"
                     aria-label="Visit Fleet Fetch">
                     <span>Live view</span>
                     <svg viewBox="0 0 13 10" height="10px" width="15px">
@@ -412,21 +435,26 @@
                 </div>
               </div>
               <div class="image-div">
-                <img src="src/png/ff.png" alt="atomicasher website preview image" />
+                <img src="src/webp/fleetfetch-preview.webp" alt="Fleet Fetch website preview" width="1500" height="671" loading="lazy" />
               </div>
             </div>
           </div>
           <!-- ---------------------- -->
           <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box project-box2" id="project-box2">
+            <div class="project-box project-box2">
               <div class="info-div">
-                <img src="src/png/mo-logo.png" alt="stopscams website favicon" class="faviconforProject" />
+                <img src="src/png/mo-logo.png" alt="MetaOptimus logo" class="faviconforProject" />
                 <article class="ProjectHeading">MetaOptimus</article>
                 <p class="ProjectDescription">
                   MetaOptimus: Smart agency services for development, design, and editing, engineered to maximize client sales and revenue.
                 </p>
+                <ul class="tech-chips" aria-label="Tech stack">
+                  <li>HTML</li>
+                  <li>Tailwind CSS</li>
+                  <li>JavaScript</li>
+                </ul>
                 <div class="project-buttons">
-                  <a href="https://metaoptimus.in" target="_blank" class="cta"
+                  <a href="https://metaoptimus.in" target="_blank" rel="noopener" class="cta"
                     aria-label="Visit MetaOptimus">
                     <span>Live view</span>
                     <svg viewBox="0 0 13 10" height="10px" width="15px">
@@ -437,23 +465,65 @@
                 </div>
               </div>
               <div class="image-div">
-                <img src="src/png/mo.png" alt="stopscams website preview image" />
+                <img src="src/webp/metaoptimus-preview.webp" alt="MetaOptimus website preview" width="1500" height="699" loading="lazy" />
               </div>
             </div>
           </div>
-      
+
           <!-- --------------------- -->
           <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box project-box2" id="project-box2">
+            <div class="project-box project-box2">
               <div class="info-div">
-                <img src="src/png/ha-logo.png" alt="lunetra website favicon" class="faviconforProject" />
+                <img src="src/png/ha-logo.png" alt="Hire Alpha logo" class="faviconforProject" />
                 <article class="ProjectHeading">Hire Alpha</article>
                 <p class="ProjectDescription">
                   Hire Alpha: The AI-based job portal connecting real candidates with authentic companies. We power smarter hiring for recruiters and provide genuine opportunities for candidates.
                 </p>
+                <ul class="tech-chips" aria-label="Tech stack">
+                  <li>React</li>
+                  <li>Supabase</li>
+                  <li>Clerk</li>
+                  <li>Tailwind CSS</li>
+                  <li>shadcn/ui</li>
+                </ul>
                 <div class="project-buttons">
-                  <a href="https://hirealpha.vercel.app/" target="_blank" class="cta"
+                  <a href="https://hirealpha.vercel.app/" target="_blank" rel="noopener" class="cta"
                     aria-label="Visit Hire Alpha">
+                    <span>Live view</span>
+                    <svg viewBox="0 0 13 10" height="10px" width="15px">
+                      <path d="M1,5 L11,5"></path>
+                      <polyline points="8 1 12 5 8 9"></polyline>
+                    </svg>
+                  </a>
+                  <a href="https://github.com/mohakpurwar/hirealpha" target="_blank" rel="noopener" class="code-link"
+                    aria-label="Hire Alpha source code on GitHub">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                    <span>Code</span>
+                  </a>
+                </div>
+              </div>
+              <div class="image-div">
+                <img src="src/webp/hirealpha-preview.webp" alt="Hire Alpha website preview" width="1500" height="683" loading="lazy" />
+              </div>
+            </div>
+          </div>
+          <!-- --------------------- -->
+          <div data-aos="fade-up" class="project-box-wrapper">
+            <div class="project-box project-box2">
+              <div class="info-div">
+                <img src="src/svg/finstyra-logo.svg" alt="Finstyra logo" class="faviconforProject faviconSquare" />
+                <article class="ProjectHeading">Finstyra</article>
+                <p class="ProjectDescription">
+                  Finstyra: 100+ free financial calculators for FIRE, retirement, investing, mortgages, loans and taxes, plus loan, insurance and investment comparison pages for US and European users.
+                </p>
+                <ul class="tech-chips" aria-label="Tech stack">
+                  <li>Next.js</li>
+                  <li>React</li>
+                  <li>Tailwind CSS</li>
+                </ul>
+                <div class="project-buttons">
+                  <a href="https://finstyra.com" target="_blank" rel="noopener" class="cta"
+                    aria-label="Visit Finstyra">
                     <span>Live view</span>
                     <svg viewBox="0 0 13 10" height="10px" width="15px">
                       <path d="M1,5 L11,5"></path>
@@ -463,15 +533,317 @@
                 </div>
               </div>
               <div class="image-div">
-                <img src="src/png/ha.png" alt="Lunetra website preview image" />
+                <img src="src/webp/finstyra-preview.webp" alt="Finstyra website preview" width="1384" height="630" loading="lazy" />
               </div>
             </div>
           </div>
           <!-- --------------------- -->
+          <div data-aos="fade-up" class="project-box-wrapper">
+            <div class="project-box project-box2">
+              <div class="info-div">
+                <img src="src/svg/bowlistry-logo.svg" alt="Bowlistry logo" class="faviconforProject" />
+                <article class="ProjectHeading">Bowlistry 2.0</article>
+                <p class="ProjectDescription">
+                  Bowlistry 2.0: Full-stack food delivery app with Supabase auth (email OTP and Google), a JWT-secured Express API, MongoDB orders and Razorpay checkout with live order tracking.
+                </p>
+                <ul class="tech-chips" aria-label="Tech stack">
+                  <li>React</li>
+                  <li>Express</li>
+                  <li>MongoDB</li>
+                  <li>Supabase</li>
+                  <li>Razorpay</li>
+                </ul>
+                <div class="project-buttons">
+                  <a href="https://mohakpurwar.github.io/Bowlistry/" target="_blank" rel="noopener" class="cta"
+                    aria-label="Open the Bowlistry UI demo">
+                    <span>UI demo</span>
+                    <svg viewBox="0 0 13 10" height="10px" width="15px">
+                      <path d="M1,5 L11,5"></path>
+                      <polyline points="8 1 12 5 8 9"></polyline>
+                    </svg>
+                  </a>
+                  <a href="https://github.com/mohakpurwar/Bowlistry_2.0" target="_blank" rel="noopener" class="code-link"
+                    aria-label="Bowlistry 2.0 source code on GitHub">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                    <span>Code</span>
+                  </a>
+                </div>
+              </div>
+              <div class="image-div">
+                <img src="src/webp/bowlistry-preview.webp" alt="Bowlistry website preview" width="1389" height="630" loading="lazy" />
+              </div>
+            </div>
+          </div>
+          <!-- --------------------- -->
+        </div>
 
+        <!-- more projects grid -->
+        <div class="more-projects" id="more-projects">
+          <div class="more-projects-head" data-aos="fade-up">
+            <div>
+              <h3 class="more-projects-title">More Projects</h3>
+              <p class="more-projects-sub">ML experiments, algorithm visualisers and smaller builds.</p>
+            </div>
+            <a class="code-link" href="https://github.com/mohakpurwar?tab=repositories" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+              <span>All repos on GitHub</span>
+            </a>
+          </div>
+
+          <ul class="more-projects-grid">
+            <li data-aos="fade-up">
+              <article class="project-card">
+                <div class="project-card-media">
+                  <img src="src/webp/mune-preview.webp" alt="Mune budget analyzer preview" width="960" height="540" loading="lazy" />
+                </div>
+                <div class="project-card-body">
+                  <p class="project-card-kicker">Web app</p>
+                  <h4 class="project-card-title">Mune: Budget Analyzer</h4>
+                  <p class="project-card-desc">Create or import budgets, track revenue and expenses against a savings goal, and plan loans. Typed React app with Playwright end-to-end tests.</p>
+                  <ul class="tech-chips" aria-label="Tech stack">
+                    <li>React</li>
+                    <li>TypeScript</li>
+                    <li>Vite</li>
+                    <li>Recharts</li>
+                    <li>Playwright</li>
+                  </ul>
+                  <div class="project-card-links">
+                    <a class="card-link card-link-live" href="https://minor-project-beta.vercel.app/" target="_blank" rel="noopener" aria-label="Open Mune live demo">Live&nbsp;&#8599;</a>
+                    <a class="card-link" href="https://github.com/mohakpurwar/minor-project" target="_blank" rel="noopener" aria-label="Mune source code on GitHub">Code&nbsp;&#8599;</a>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li data-aos="fade-up" data-aos-delay="100">
+              <article class="project-card">
+                <div class="project-card-media">
+                  <img src="src/webp/nqueens-preview.webp" alt="N-Queens visualiser preview" width="960" height="540" loading="lazy" />
+                </div>
+                <div class="project-card-body">
+                  <p class="project-card-kicker">Algorithms</p>
+                  <h4 class="project-card-title">N-Queens Visualiser</h4>
+                  <p class="project-card-desc">Watch backtracking solve the N-Queens puzzle square by square, one board per arrangement, with a speed slider. Async/await animation in vanilla JavaScript.</p>
+                  <ul class="tech-chips" aria-label="Tech stack">
+                    <li>JavaScript</li>
+                    <li>Backtracking</li>
+                    <li>HTML/CSS</li>
+                  </ul>
+                  <div class="project-card-links">
+                    <a class="card-link card-link-live" href="https://mohakpurwar.github.io/N_Queen_Visualiser/" target="_blank" rel="noopener" aria-label="Open N-Queens Visualiser live demo">Live&nbsp;&#8599;</a>
+                    <a class="card-link" href="https://github.com/mohakpurwar/N_Queen_Visualiser" target="_blank" rel="noopener" aria-label="N-Queens Visualiser source code on GitHub">Code&nbsp;&#8599;</a>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li data-aos="fade-up" data-aos-delay="200">
+              <article class="project-card">
+                <div class="project-card-media project-card-term" aria-hidden="true">
+                  <div class="term-bar"><span></span><span></span><span></span><em>forecast.py</em></div>
+                  <pre class="term"><span class="t-p">$</span> flask run
+<span class="t-d">POST /</span> sales_data.xlsx
+  ARIMA(5,1,0) ........ <span class="t-ok">fitted</span>
+  RandomForest(100) ... <span class="t-ok">fitted</span>
+  forecast = (arima + rf) / 2 <span class="t-ok">&#10003;</span></pre>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-card-kicker">Machine learning</p>
+                  <h4 class="project-card-title">Sales Forecasting Model</h4>
+                  <p class="project-card-desc">Upload an Excel sheet of sales and get forecasts from an ARIMA model and a Random Forest, side by side with their blended average.</p>
+                  <ul class="tech-chips" aria-label="Tech stack">
+                    <li>Python</li>
+                    <li>Flask</li>
+                    <li>pandas</li>
+                    <li>statsmodels</li>
+                    <li>scikit-learn</li>
+                  </ul>
+                  <div class="project-card-links">
+                    <a class="card-link" href="https://github.com/mohakpurwar/Sales-Forecasting-Model" target="_blank" rel="noopener" aria-label="Sales Forecasting Model source code on GitHub">Code&nbsp;&#8599;</a>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li data-aos="fade-up">
+              <article class="project-card">
+                <div class="project-card-media project-card-term" aria-hidden="true">
+                  <div class="term-bar"><span></span><span></span><span></span><em>smart_farma</em></div>
+                  <pre class="term"><span class="t-p">$</span> python app_new1.py
+<span class="t-d">&#8593; upload</span>  tomato_leaf.jpg
+  model    gemini vision
+  result   disease, cause, treatment <span class="t-ok">&#10003;</span></pre>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-card-kicker">AI / computer vision</p>
+                  <h4 class="project-card-title">Smart Farma: Plant Disease Detection</h4>
+                  <p class="project-card-desc">Upload a leaf photo and Google Gemini's vision model names the likely disease, explains the cause and suggests treatment, served through a Gradio UI.</p>
+                  <ul class="tech-chips" aria-label="Tech stack">
+                    <li>Python</li>
+                    <li>Gradio</li>
+                    <li>Gemini API</li>
+                  </ul>
+                  <div class="project-card-links">
+                    <a class="card-link" href="https://github.com/mohakpurwar/smart_farma-plant_disease_prediction" target="_blank" rel="noopener" aria-label="Smart Farma source code on GitHub">Code&nbsp;&#8599;</a>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li data-aos="fade-up" data-aos-delay="100">
+              <article class="project-card">
+                <div class="project-card-media project-card-term" aria-hidden="true">
+                  <div class="term-bar"><span></span><span></span><span></span><em>agrovision/src</em></div>
+                  <pre class="term"><span class="t-p">pages/</span>
+&#9500;&#9472; Home.js
+&#9500;&#9472; fertilizer/  <span class="t-d">&#8594; /fertilizer-predict</span>
+&#9500;&#9472; sms/         <span class="t-d">&#8594; /find_response</span>
+&#9492;&#9472; weather/     <span class="t-ok">&#9728;</span></pre>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-card-kicker">Frontend</p>
+                  <h4 class="project-card-title">AgroVision</h4>
+                  <p class="project-card-desc">Farmer help app: fertilizer recommendations from soil type, crop and N-P-K readings, a query help desk and city weather, as routed React pages.</p>
+                  <ul class="tech-chips" aria-label="Tech stack">
+                    <li>React</li>
+                    <li>Tailwind CSS</li>
+                    <li>React Router</li>
+                    <li>Axios</li>
+                  </ul>
+                  <div class="project-card-links">
+                    <a class="card-link" href="https://github.com/mohakpurwar/AgriInnovate-AgroVision-AgroFarms" target="_blank" rel="noopener" aria-label="AgroVision source code on GitHub">Code&nbsp;&#8599;</a>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li data-aos="fade-up" data-aos-delay="200">
+              <article class="project-card">
+                <div class="project-card-media project-card-term" aria-hidden="true">
+                  <div class="term-bar"><span></span><span></span><span></span><em>ccv.cpp</em></div>
+                  <pre class="term"><span class="t-p">$</span> ./ccv
+<span class="t-d">Please enter a CC number to validate:</span>
+4111111111111111
+<span class="t-ok">Valid!</span></pre>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-card-kicker">C++ &middot; CLI</p>
+                  <h4 class="project-card-title">Credit Card Validator</h4>
+                  <p class="project-card-desc">Command-line tool that checks card numbers with the Luhn checksum, rejects non-numeric input and keeps prompting until you type exit.</p>
+                  <ul class="tech-chips" aria-label="Tech stack">
+                    <li>C++</li>
+                    <li>Luhn algorithm</li>
+                  </ul>
+                  <div class="project-card-links">
+                    <a class="card-link" href="https://github.com/mohakpurwar/credit-card-validator" target="_blank" rel="noopener" aria-label="Credit Card Validator source code on GitHub">Code&nbsp;&#8599;</a>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
+    <!-- projects section ends -->
+
+    <section class="contact-section-container" id="contact">
+      <div class="contact-section">
+        <div class="section-heading" data-aos="fade-up">
+          <h2 class="section-heading-article" tabindex="0" aria-label="Contact heading">
+            &#60;/Contact&#62;
+          </h2>
+          <p class="sectionHeadingP"></p>
+        </div>
+        <p class="contact-intro" data-aos="fade-up">Two quick questions, then your email. It lands straight in my inbox.</p>
+
+        <form class="contact-card" id="contact-form" novalidate data-aos="fade-up">
+          <div class="contact-card-bar" aria-hidden="true">
+            <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+            <span class="contact-card-title">mohak@portfolio:~$ ./say-hi.sh</span>
+          </div>
+
+          <div class="contact-body">
+            <div class="contact-progress" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+            <p class="contact-step-count" id="contact-step-count">Step 1 of 3</p>
+
+            <!-- spam trap: people never see or fill this -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="contact-company">Company</label>
+              <input type="text" id="contact-company" name="company" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="contact-step" data-step="1" role="group" aria-labelledby="contact-q1">
+              <h3 class="contact-question" id="contact-q1"><span class="prompt" aria-hidden="true">&gt;</span> Who are you?</h3>
+              <div class="choice-grid">
+                <button type="button" class="choice" data-field="who" data-value="Recruiter" aria-pressed="false">
+                  <span class="choice-emoji" aria-hidden="true">&#129489;&#8205;&#128188;</span>
+                  <span class="choice-label">Recruiter</span>
+                  <span class="choice-sub">I find great engineers</span>
+                </button>
+                <button type="button" class="choice" data-field="who" data-value="Stalker" aria-pressed="false">
+                  <span class="choice-emoji" aria-hidden="true">&#128373;&#65039;</span>
+                  <span class="choice-label">Stalker</span>
+                  <span class="choice-sub">Just looking around, no judgement</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-step" data-step="2" role="group" aria-labelledby="contact-q2" hidden>
+              <h3 class="contact-question" id="contact-q2"><span class="prompt" aria-hidden="true">&gt;</span> Want to hire, or just connect?</h3>
+              <div class="choice-grid">
+                <button type="button" class="choice" data-field="intent" data-value="Hire" aria-pressed="false">
+                  <span class="choice-emoji" aria-hidden="true">&#128188;</span>
+                  <span class="choice-label">Hire me</span>
+                  <span class="choice-sub">Let's talk about a role</span>
+                </button>
+                <button type="button" class="choice" data-field="intent" data-value="Just connect" aria-pressed="false">
+                  <span class="choice-emoji" aria-hidden="true">&#129309;</span>
+                  <span class="choice-label">Just connect</span>
+                  <span class="choice-sub">Say hi, swap ideas</span>
+                </button>
+              </div>
+              <button type="button" class="contact-back" data-back>&#8592; Back</button>
+            </div>
+
+            <div class="contact-step" data-step="3" role="group" aria-labelledby="contact-q3" hidden>
+              <h3 class="contact-question" id="contact-q3"><span class="prompt" aria-hidden="true">&gt;</span> Where can I reach you?</h3>
+              <div class="contact-summary" id="contact-summary"></div>
+              <label class="sr-only" for="contact-email">Your email</label>
+              <div class="email-row">
+                <input type="email" id="contact-email" name="email" placeholder="you@company.com" autocomplete="email"
+                  inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="contact-note contact-error" />
+                <button type="submit" class="contact-send" id="contact-send">
+                  <span class="send-label">Send</span>
+                  <span class="send-spinner" aria-hidden="true"></span>
+                  <svg class="send-arrow" viewBox="0 0 13 10" height="10px" width="15px" aria-hidden="true">
+                    <path d="M1,5 L11,5"></path>
+                    <polyline points="8 1 12 5 8 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <p class="contact-note" id="contact-note">Only used to reply to you. Never shared.</p>
+              <p class="contact-error" id="contact-error" role="alert"></p>
+              <button type="button" class="contact-back" data-back>&#8592; Back</button>
+            </div>
+
+            <div class="contact-done" id="contact-done" tabindex="-1" hidden>
+              <div class="done-check" id="contact-done-icon" aria-hidden="true">&#10003;</div>
+              <h3 class="done-title" id="contact-done-title">Message sent!</h3>
+              <p class="done-text" id="contact-done-text"></p>
+              <div class="done-actions" id="contact-done-actions">
+                <a class="code-link" id="contact-resume" href="src/pdf/mohak_resume.pdf" target="_blank" rel="noopener" hidden>
+                  <span aria-hidden="true">&#128196;</span><span>Open resume</span>
+                </a>
+                <button type="button" class="contact-back" id="contact-again">&#8634; Start over</button>
+              </div>
+            </div>
+
+            <p class="sr-only" aria-live="polite" id="contact-live"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <!-- contact section ends -->
   </main>
   <!-- main ends here -->
 
@@ -533,7 +905,7 @@
         <div class="footer-bottom">
           <article>
             Design & Built by Mohak Purwar
-            &#169; twentytwentyfive
+            &#169; <span id="footer-year">twentytwentysix</span>
           </article>
         </div>
       </div>
@@ -559,7 +931,6 @@
   <script>
     const cursorInner = document.getElementById("cursor-inner");
     const cursorOuter = document.getElementById("cursor-outer");
-    const links = document.querySelectorAll("a,label,button");
 
     document.addEventListener("mousemove", function (e) {
       const posX = e.clientX;
@@ -568,9 +939,6 @@
       cursorInner.style.left = `${posX}px`;
       cursorInner.style.top = `${posY}px`;
 
-      // cursorOuter.style.left = `${posX}px`;
-      // cursorOuter.style.top = `${posY}px`;
-
       cursorOuter.animate(
         {
           left: `${posX}px`,
@@ -578,19 +946,29 @@
         },
         { duration: 500, fill: "forwards" }
       );
-
-      links.forEach((link) => {
-        link.addEventListener("mouseenter", () => {
-          cursorInner.classList.add("hover");
-          cursorOuter.classList.add("hover");
-        });
-        link.addEventListener("mouseleave", () => {
-          cursorInner.classList.remove("hover");
-          cursorOuter.classList.remove("hover");
-        });
-      });
     });
+
+    // One delegated listener instead of re-adding listeners on every mouse move,
+    // so links and buttons added later (projects, contact form) get the hover effect too.
+    document.addEventListener("mouseover", function (e) {
+      const onTarget = !!e.target.closest("a, label, button");
+      cursorInner.classList.toggle("hover", onTarget);
+      cursorOuter.classList.toggle("hover", onTarget);
+    });
+
+    // Footer year in words, e.g. 2026 -> "twentytwentysix"
+    (function () {
+      const el = document.getElementById("footer-year");
+      if (!el) return;
+      const ones = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+      const teens = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+      const tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+      const words = (n) => n === 0 ? "hundred" : n < 10 ? "oh" + ones[n] : n < 20 ? teens[n - 10] : tens[Math.floor(n / 10)] + ones[n % 10];
+      const year = new Date().getFullYear();
+      el.textContent = words(Math.floor(year / 100)) + words(year % 100);
+    })();
   </script>
+  <script src="contact.js"></script>
  <!-- <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script> -->
 
 </body>

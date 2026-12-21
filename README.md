@@ -18,10 +18,11 @@ This project is built using the following technologies:
 
 | Category | Technologies Used |
 | :--- | :--- |
-| **Frontend** | [e.g., HTML5, CSS3, JavaScript] |
-| **Styling** | [e.g., CSS, Styled Components] |
-| **Deployment** | [e.g., Vercel, GitHub Pages] |
-| **Other Tools** | [e.g., Git, Webpack, Figma, specific libraries] |
+| **Frontend** | HTML5, CSS3, vanilla JavaScript |
+| **Styling** | Plain CSS with custom properties (dark and light mode), AOS scroll animations |
+| **Contact form** | [FormSubmit](https://formsubmit.co) AJAX endpoint (no backend, no API key) |
+| **Deployment** | Vercel |
+| **Other Tools** | Git, Figma |
 
 ## 🌐 Live Demo
 
@@ -31,7 +32,7 @@ You can view the live, deployed version of the website here:
 
 ## 💻 Running Locally
 
-To run this project on your machine:
+There is no build step.
 
 1.  **Clone the repository:**
     ```bash
@@ -39,14 +40,28 @@ To run this project on your machine:
     ```
 2.  **Navigate to the project directory:**
     ```bash
-    cd name
+    cd mohak-portfolio
     ```
-3.  **Install dependencies:**
-    ```bash
-    open live server
-    ```
+3.  **Serve it:** open `index.html` with VS Code Live Server, or run `npx serve .` and open the address it prints.
 
-4.  Open your browser to the specified local development address (usually `http://localhost:3000`).
+## ✉️ Contact Form
+
+The `</Contact>` section asks two questions (Recruiter or Stalker? Hire or just connect?) and then an email address. `contact.js` posts the answers to FormSubmit, which emails them to `mohakpurwar72@gmail.com`.
+
+One-time setup after deploying:
+
+1. Open the live site and send the form once.
+2. FormSubmit emails an **Activate Form** link to `mohakpurwar72@gmail.com`. Click it.
+3. Every submission after that arrives as a normal email, and replying goes straight to the visitor.
+
+Optional: the activation email also gives a random string. Put it in place of the address in `CONTACT_ENDPOINT` (top of `contact.js`) to keep the email out of the page source.
+
+If FormSubmit can't be reached, the form shows a pre-filled `mailto:` link so the message still gets through.
+
+## ➕ Adding a Project
+
+- **Featured card:** copy one `project-box-wrapper` block in `index.html` and drop a wide screenshot in `src/webp/`.
+- **Smaller card:** copy one `<li>` inside `.more-projects-grid`. Use a 16:9 screenshot, or the terminal-style preview used by the code-only projects.
 
 ## ✍️ Connect with Mohak
 
