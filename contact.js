@@ -6,6 +6,7 @@
  *   1. Open the live site and send the form once.
  *   2. FormSubmit emails CONTACT_EMAIL an "Activate Form" link. Click it.
  *   3. Done. Every submission after that lands in the inbox.
+ * Faster option: set WEB3FORMS_KEY below (see the note there).
  * Optional: FormSubmit's activation email also gives a random string. Put it in
  * place of the address in CONTACT_ENDPOINT to keep the email out of the page source.
  */
@@ -14,7 +15,16 @@
 
   var CONTACT_EMAIL = "er.mohakpurwar@gmail.com";
   var CONTACT_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
-  var REQUEST_TIMEOUT_MS = 15000;
+
+  /* Web3Forms (recommended): free and much faster than FormSubmit.
+     Get a key at https://web3forms.com (enter your email, the key arrives by mail)
+     and paste it here. While it is empty, the form falls back to FormSubmit. */
+  var WEB3FORMS_KEY = "";
+  var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
+  /* FormSubmit can take 20-40 s to answer, so wait long enough before giving up. */
+  var REQUEST_TIMEOUT_MS = 45000;
+  var SLOW_NOTICE_MS = 6000;
 
   var form = document.getElementById("contact-form");
   if (!form) return;
@@ -175,7 +185,21 @@
 
   function send(email) {
     setSending(true);
-    var payload = {
+    var slowTimer = setTimeout(function () {
+      if (sending) errorEl.textContent = "Still sending, this can take up to half a minute\u2026";
+    }, SLOW_NOTICE_MS);
+    var useWeb3 = !!WEB3FORMS_KEY;
+    var payload = useWeb3 ? {
+      access_key: WEB3FORMS_KEY,
+      subject: subjectLine(),
+      from_name: "Portfolio contact form",
+      replyto: email,
+      "Who are you?": answers.who,
+      "Hire or just connect?": answers.intent,
+      email: email,
+      "Sent from": window.location.href,
+      botcheck: ""
+    } : {
       "Who are you?": answers.who,
       "Hire or just connect?": answers.intent,
       email: email,
@@ -189,7 +213,7 @@
     var controller = typeof AbortController === "function" ? new AbortController() : null;
     var timer = setTimeout(function () { if (controller) controller.abort(); }, REQUEST_TIMEOUT_MS);
 
-    fetch(CONTACT_ENDPOINT, {
+    fetch(useWeb3 ? WEB3FORMS_ENDPOINT : CONTACT_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
@@ -204,6 +228,7 @@
         var success = result.data.success === true || result.data.success === "true";
         var message = String(result.data.message || "");
         if (result.ok && success) {
+          clearError();
           showDone("sent", email);
         } else if (/activat/i.test(message)) {
           showDone("activate", email);
@@ -215,6 +240,7 @@
         showError("Couldn't send that right now.", mailtoFallback(email));
       })
       .then(function () {
+        clearTimeout(slowTimer);
         clearTimeout(timer);
         setSending(false);
       });

@@ -87,9 +87,12 @@ html {
 
 :root {
     cursor: default;
-    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    /* Figtree: free, open-source stand-in for Meta's own typeface (Optimistic, which is licensed to Meta only) */
+    --font-body: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    /* real code (terminal mock-ups) stays monospaced */
+    --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --color-white: #fff;
     --color-black: #000;
     --color-dark-mode: #11111b;
@@ -3320,4 +3323,18 @@ footer {
 
 .light-mode .cta:hover::before {
     background: #2b2f4e
+}
+
+/* ---------- Figtree everywhere; monospace only for the terminal mock-ups ---------- */
+body,
+button,
+input,
+textarea,
+select {
+    font-family: var(--font-body)
+}
+
+.term,
+.term-bar em {
+    font-family: var(--font-code)
 }
