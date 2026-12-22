@@ -9,41 +9,46 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#000" />
   <meta name="description"
-    content="Mohak Purwar, Software Engineer at Bank of America. Full-stack projects in React, Next.js, Node.js and Python. Hiring, or just want to connect? Say hi." />
+    content="Mohak Purwar, SDE at Bank of America working on DevOps and cloud. Docker, Kubernetes, AWS, CI/CD and backend services in Java, Python and Node.js. Hiring, or just want to connect? Say hi." />
   <meta name="keywords"
-    content="mohak purwar, software engineer, full stack developer, react, next.js, node.js, portfolio" />
+    content="mohak purwar, sde, software development engineer, devops engineer, cloud engineer, backend developer, docker, kubernetes, aws, ci/cd, python, java, portfolio" />
   <meta name="author" content="Mohak Purwar" />
   <link rel="canonical" href="https://mohakpurwar.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://mohakpurwar.vercel.app/src/jpg/og-preview.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Mohak Purwar portfolio: I design and code for myself." />
-  <meta property="og:title" content="Mohak Purwar | Portfolio" />
+  <meta property="og:image:alt" content="Mohak Purwar portfolio: I build, deploy and scale." />
+  <meta property="og:title" content="Mohak Purwar | SDE · DevOps, Cloud &amp; Backend" />
   <meta property="og:description"
-    content="Hi! I'm Mohak, a Software Engineer at Bank of America. See my full-stack projects, then tell me if you're hiring or just want to connect." />
+    content="Hi! I'm Mohak, an SDE at Bank of America working on DevOps and cloud. See my cloud, DevOps and backend projects, then tell me if you're hiring or just want to connect." />
 
   <meta property="og:url" content="https://mohakpurwar.vercel.app/" />
   <meta property="og:site_name" content="Mohak Purwar Portfolio" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@MohakPurwar" />
-  <meta name="twitter:title" content="Mohak Purwar | Portfolio" />
+  <meta name="twitter:title" content="Mohak Purwar | SDE · DevOps, Cloud &amp; Backend" />
   <meta name="twitter:description"
-  content="Hi! I'm Mohak, a Software Engineer at Bank of America. See my full-stack projects, then tell me if you're hiring or just want to connect." />
+  content="Hi! I'm Mohak, an SDE at Bank of America working on DevOps and cloud. See my cloud, DevOps and backend projects, then tell me if you're hiring or just want to connect." />
   <meta name="twitter:image" content="https://mohakpurwar.vercel.app/src/jpg/og-preview.jpg" />
-  <title>Mohak Purwar | Portfolio</title>
+  <title>Mohak Purwar | SDE · DevOps, Cloud &amp; Backend</title>
   <link rel="icon" type="image/x-icon" href="src/png/main-favicon.png" />
   <!-- aos cdn -->
   <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
   <!-- stylesheet -->
   <link rel="stylesheet" href="style.css" />
   <!-- google fonts-->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Passions+Conflict&family=Orbitron&family=Fira+Code&family=Six+Caps" />
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <!-- smooth scrolling -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.32/dist/lenis.css" />
 </head>
 
 <body class="body">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <audio loop="" id="audioPlayer" preload="none" style="display: none">
     <source src="src/mp3/preloader.mp3" type="audio/mp3" />
   </audio>
@@ -58,7 +63,11 @@
       <div class="hey">Hey!</div>
   <div class="logo" tabindex="0" aria-label="mohak purwar logo">
         <div class="logo-top">
-          <img src="src/png/nav-avatar.png" alt="animation-head" id="nav-avatar"/>
+          <span class="nav-avatar-wrap" id="nav-avatar-wrap">
+            <span class="nav-eye nav-eye-left" aria-hidden="true"><span class="nav-pupil"></span></span>
+            <span class="nav-eye nav-eye-right" aria-hidden="true"><span class="nav-pupil"></span></span>
+            <img src="src/png/nav-avatar-eyes.png" alt="Mohak's avatar" id="nav-avatar" width="240" height="240" />
+          </span>
         </div>
       </div>
       <div class="navbar-tabs" id="navbar-tabs">
@@ -179,47 +188,43 @@
           <p class="jello">.</p>
         </article>
 
-        <article id="work" data-aos="fade-up" data-aos-delay="400">
+        <article id="work" data-aos="fade-up" data-aos-delay="400" aria-label="I build, deploy and scale.">
           <div>
             <p class="jello">I</p>
           </div>
           <div>
-            <p class="jello">d</p>
-            <p class="jello">e</p>
-            <p class="jello">s</p>
+            <p class="jello">b</p>
+            <p class="jello">u</p>
             <p class="jello">i</p>
-            <p class="jello">g</p>
-            <p class="jello">n</p>
+            <p class="jello">l</p>
+            <p class="jello">d</p>
+            <p class="jello">,</p>
           </div>
           <div>
-            <p class="jello">&</p>
-          </div>
-          <div>
-            <p class="jello">c</p>
-            <p class="jello">o</p>
             <p class="jello">d</p>
             <p class="jello">e</p>
-          </div>
-          <div>
-            <p class="jello">f</p>
-            <p class="jello">o</p>
-            <p class="jello">r</p>
-          </div>
-          <div>
-            <p class="jello">m</p>
-            <p class="jello">y</p>
-            <p class="jello">s</p>
-            <p class="jello">e</p>
+            <p class="jello">p</p>
             <p class="jello">l</p>
-            <p class="jello">f</p>
+            <p class="jello">o</p>
+            <p class="jello">y</p>
+          </div>
+          <div>
+            <p class="jello">&amp;</p>
+          </div>
+          <div>
+            <p class="jello">s</p>
+            <p class="jello">c</p>
+            <p class="jello">a</p>
+            <p class="jello">l</p>
+            <p class="jello">e</p>
             <p class="jello">.</p>
           </div>
         </article>
         <p id="info-para" data-aos="fade-up" data-aos-delay="600">
-          I thrive on team collaboration, bringing a sharp attention to detail to deliver fun, high-quality softwares and impactful products.<br />
+          SDE at Bank of America, working on DevOps and cloud. I build backend services, ship them in
+          containers to Kubernetes and AWS, and automate everything in between with CI/CD.<br />
           <br />
-          I value simple content structure, clean design patterns, and
-          thoughtful interactions.
+          I care about reliable systems, clean APIs and pipelines that make releases boring.
         </p>
         <div class="contact-btn-div" data-aos="fade-up" data-aos-delay="800">
           <a href="#contact" tabindex="-1">
@@ -264,15 +269,15 @@
         <div class="info-dp-section">
           <div class="about-info">
             <p tabindex="0">
-              Hi! My name is Mohak, a Software Engineer and tech enthusiast who loves creating impactful products on the internet.
+              Hi! I'm Mohak, a Software Development Engineer who builds backend systems and the cloud infrastructure that runs them.
             </p>
             <br />
             <p tabindex="0">
-             I have leveraged my technical skills in professional settings, completing a Software Development Engineer (SDE) internship at UIDAI (Aadhar) in New Delhi, and currently applying my expertise as a Software Engineer (SE) at Bank of America in Mumbai.
+             I'm currently an SDE at Bank of America in Mumbai, working on DevOps and cloud. Before that, as an SDE intern at UIDAI (Aadhaar) in New Delhi, I did full-stack development in Python, working across the backend and databases.
             </p>
             <br />
             <p tabindex="0">
-              My main focus is building interesting, creative software and websites, and solving complex problems through clean code. I enjoy coding things from scratch, ensuring ideas are successfully brought to life and deployed in the browser.
+              On the infrastructure side I work with Docker, Kubernetes, AWS, CI/CD pipelines and Linux; on the backend, with Java, Python and Node.js on top of PostgreSQL, MongoDB and Redis. I like owning a service end to end, from the API and the database to the pipeline that deploys it and the metrics that show it is healthy.
             </p>
              <!-- Resume button -->
       <button class="resume-btn" id="resume-btn" onclick="openURL()">
@@ -304,96 +309,155 @@
           <p class="sectionHeadingP"></p>
         </div>
 
-        <div class="frontend-dev-section">
-          <h3 class="frontend-dev-heading" data-aos="fade-up" tabindex="0"
-            aria-label="As a frontend a developer these are the skills i have">
-            Tech Stack
-          </h3>
+        <div class="frontend-dev-section skill-group skill-group-cloud-devops">
+          <h3 class="frontend-dev-heading" data-aos="fade-up" tabindex="0">Cloud &amp; DevOps</h3>
           <ul class="tech-stack-wrapper">
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/htmllogo.png" alt="Html skill" class="tech-stack-logo" />
-              <span class="tooltip">HTML</span>
+              <img src="./src/svg/skills/docker.svg" alt="DOCKER skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">DOCKER</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/csslogo.png" alt="css skill" class="tech-stack-logo" />
-              <span class="tooltip">CSS</span>
+              <img src="./src/svg/skills/kubernetes.svg" alt="KUBERNETES skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">KUBERNETES</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/jslogo.png" alt="js skill" class="tech-stack-logo" />
-              <span class="tooltip">JS</span>
+              <img src="./src/svg/skills/aws-dark.svg" alt="AWS skill" class="tech-stack-logo skin-dark" loading="lazy" />
+              <img src="./src/svg/skills/aws-light.svg" alt="" aria-hidden="true" class="tech-stack-logo skin-light" loading="lazy" />
+              <span class="tooltip">AWS</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/tailwind.png" alt="tailwind skill" class="tech-stack-logo" />
-              <span class="tooltip">TAILWIND</span>
+              <img src="./src/svg/skills/gcp.svg" alt="Google Cloud skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">GCP</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/reactlogo.png" alt="react skill" class="tech-stack-logo" />
-              <span class="tooltip">REACTJS</span>
+              <img src="./src/svg/skills/github-actions.svg" alt="CI/CD with GitHub Actions skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">CI/CD</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/nextlogo.png" alt="nextjs skill" class="tech-stack-logo" />
-              <span class="tooltip">NEXTJS</span>
+              <img src="./src/svg/skills/jenkins.svg" alt="JENKINS skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">JENKINS</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/node.png" alt="nodejs skill" class="tech-stack-logo" />
-              <span class="tooltip">NODEJS</span>
+              <img src="./src/svg/skills/terraform.svg" alt="TERRAFORM skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">TERRAFORM</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/vs.png" alt="vscode skill" class="tech-stack-logo" />
-              <span class="tooltip">VSCODE</span>
+              <img src="./src/svg/skills/helm.svg" alt="HELM skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">HELM</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/githublogo.png" alt="github skill" class="tech-stack-logo needtobeinvert" />
-              <span class="tooltip">GITHUB</span>
+              <img src="./src/svg/skills/ansible.svg" alt="ANSIBLE skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">ANSIBLE</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/gitlogo.png" alt="git skill" class="tech-stack-logo" />
+              <img src="./src/svg/skills/prometheus.svg" alt="PROMETHEUS skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">PROMETHEUS</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/svg/skills/grafana.svg" alt="GRAFANA skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">GRAFANA</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/svg/skills/nginx.svg" alt="NGINX skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">NGINX</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/svg/skills/linux.svg" alt="LINUX skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">LINUX</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/svg/skills/bash.svg" alt="BASH skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">BASH</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/png/gitlogo.png" alt="GIT skill" class="tech-stack-logo" loading="lazy" />
               <span class="tooltip">GIT</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/devops.png" alt="devops skill" class="tech-stack-logo" />
-              <span class="tooltip">DEVOPS</span>
+              <img src="./src/png/githublogo.png" alt="GITHUB skill" class="tech-stack-logo needtobeinvert" loading="lazy" />
+              <span class="tooltip">GITHUB</span>
             </li>
-
+          </ul>
+        </div>
+        <div class="frontend-dev-section skill-group skill-group-backend">
+          <h3 class="frontend-dev-heading" data-aos="fade-up" tabindex="0">Backend &amp; Databases</h3>
+          <ul class="tech-stack-wrapper">
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/cloud.png" alt="cloud skill" class="tech-stack-logo" />
-              <span class="tooltip">CLOUD</span>
+              <img src="./src/svg/skills/java.svg" alt="JAVA skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">JAVA</span>
             </li>
-
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/webp/ai.webp" alt="artificial intelligence skill" class="tech-stack-logo" />
-              <span class="tooltip">AI & ML</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/cpplogo.png" alt="c++ language skill" class="tech-stack-logo" />
-              <span class="tooltip">C++</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/python.png" alt="python skill" class="tech-stack-logo" />
+              <img src="./src/png/python.png" alt="PYTHON skill" class="tech-stack-logo" loading="lazy" />
               <span class="tooltip">PYTHON</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/figmalogo.png" alt="figma skill" class="tech-stack-logo" />
+              <img src="./src/png/node.png" alt="NODEJS skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">NODEJS</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/svg/skills/express.svg" alt="EXPRESS skill" class="tech-stack-logo needtobeinvert" loading="lazy" />
+              <span class="tooltip">EXPRESS</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/svg/skills/postgresql.svg" alt="POSTGRESQL skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">POSTGRESQL</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/svg/skills/mongodb.svg" alt="MONGODB skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">MONGODB</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/svg/skills/redis.svg" alt="REDIS skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">REDIS</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/png/cpplogo.png" alt="C++ language skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">C++</span>
+            </li>
+          </ul>
+        </div>
+        <div class="frontend-dev-section skill-group skill-group-frontend">
+          <h3 class="frontend-dev-heading" data-aos="fade-up" tabindex="0">Frontend &amp; More</h3>
+          <ul class="tech-stack-wrapper">
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/png/reactlogo.png" alt="REACTJS skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">REACTJS</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/png/nextlogo.png" alt="NEXTJS skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">NEXTJS</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/svg/skills/typescript.svg" alt="TYPESCRIPT skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">TYPESCRIPT</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/png/jslogo.png" alt="JS skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">JS</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/png/htmllogo.png" alt="HTML skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">HTML</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/png/csslogo.png" alt="CSS skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">CSS</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/png/tailwind.png" alt="TAILWIND skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">TAILWIND</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/webp/ai.webp" alt="artificial intelligence skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">AI &amp; ML</span>
+            </li>
+            <li class="tech-stack-box" data-aos="fade-up">
+              <img src="./src/png/figmalogo.png" alt="FIGMA skill" class="tech-stack-logo" loading="lazy" />
               <span class="tooltip">FIGMA</span>
             </li>
-
             <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/webp/database.webp" alt="database skill" class="tech-stack-logo" />
-              <span class="tooltip">DATABASES</span>
+              <img src="./src/png/vs.png" alt="VSCODE skill" class="tech-stack-logo" loading="lazy" />
+              <span class="tooltip">VSCODE</span>
             </li>
           </ul>
         </div>
@@ -408,6 +472,86 @@
           </h2>
           <p class="sectionHeadingP"></p>
         </div>
+        <h3 class="projects-group-title" data-aos="fade-up">Cloud &amp; DevOps</h3>
+        <div class="project-boxes-div project-boxes-devops">
+          <div data-aos="fade-up" class="project-box-wrapper">
+            <div class="project-box project-box2">
+              <div class="info-div">
+                <img src="src/svg/skills/kubernetes.svg" alt="Kubernetes logo" class="faviconforProject faviconSquare" />
+                <article class="ProjectHeading">Snip: URL Shortener on EKS</article>
+                <p class="ProjectDescription">
+                  DevOps-Project: URL shortener API on Node.js, PostgreSQL and Redis with a full pipeline: tests, a Trivy-scanned Docker image, a kind cluster end-to-end test on every push, and OIDC deploys to Amazon EKS with autoscaling and automatic rollback.
+                </p>
+                <ul class="tech-chips" aria-label="Tech stack">
+                  <li>Kubernetes</li>
+                  <li>Docker</li>
+                  <li>AWS EKS</li>
+                  <li>GitHub Actions</li>
+                  <li>Node.js</li>
+                  <li>PostgreSQL</li>
+                  <li>Redis</li>
+                </ul>
+                <div class="project-buttons">
+                  <a href="https://github.com/mohakpurwar/DevOps-Project" target="_blank" rel="noopener" class="cta"
+                    aria-label="Snip: URL Shortener on EKS source code on GitHub">
+                    <span>View code</span>
+                    <svg viewBox="0 0 13 10" height="10px" width="15px">
+                      <path d="M1,5 L11,5"></path>
+                      <polyline points="8 1 12 5 8 9"></polyline>
+                    </svg>
+                  </a>
+                  <a href="https://github.com/mohakpurwar/DevOps-Project/actions" target="_blank" rel="noopener" class="code-link"
+                    aria-label="Snip: URL Shortener on EKS CI/CD runs on GitHub Actions">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                    <span>Pipeline</span>
+                  </a>
+                </div>
+              </div>
+              <div class="image-div image-div-diagram">
+                <img src="src/webp/devops-project-preview.webp" alt="Snip pipeline: GitHub Actions to ECR and Amazon EKS" width="1400" height="1008" loading="lazy" />
+              </div>
+            </div>
+          </div>
+          <!-- --------------------- -->
+          <div data-aos="fade-up" class="project-box-wrapper">
+            <div class="project-box project-box2">
+              <div class="info-div">
+                <img src="src/svg/skills/docker.svg" alt="Docker logo" class="faviconforProject faviconSquare" />
+                <article class="ProjectHeading">Web Server Using Docker</article>
+                <p class="ProjectDescription">
+                  A 22 MB hardened nginx image that serves this portfolio: non-root, read-only filesystem, strict security headers and pre-compressed assets. CI smoke-tests, scans and publishes amd64 and arm64 images to GHCR every week.
+                </p>
+                <ul class="tech-chips" aria-label="Tech stack">
+                  <li>Docker</li>
+                  <li>Nginx</li>
+                  <li>GitHub Actions</li>
+                  <li>Trivy</li>
+                  <li>GHCR</li>
+                </ul>
+                <div class="project-buttons">
+                  <a href="https://github.com/mohakpurwar/web-server-using-docker" target="_blank" rel="noopener" class="cta"
+                    aria-label="Web Server Using Docker source code on GitHub">
+                    <span>View code</span>
+                    <svg viewBox="0 0 13 10" height="10px" width="15px">
+                      <path d="M1,5 L11,5"></path>
+                      <polyline points="8 1 12 5 8 9"></polyline>
+                    </svg>
+                  </a>
+                  <a href="https://github.com/mohakpurwar/web-server-using-docker/actions" target="_blank" rel="noopener" class="code-link"
+                    aria-label="Web Server Using Docker CI/CD runs on GitHub Actions">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                    <span>Pipeline</span>
+                  </a>
+                </div>
+              </div>
+              <div class="image-div image-div-diagram">
+                <img src="src/webp/web-server-preview.webp" alt="Terminal: hardened container passes smoke test and Trivy scan" width="1400" height="1008" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="projects-group-title" data-aos="fade-up">Full-stack &amp; Web</h3>
         <div class="project-boxes-div">
           <div data-aos="fade-up" class="project-box-wrapper">
             <div class="project-box project-box2">
@@ -582,7 +726,7 @@
           <div class="more-projects-head" data-aos="fade-up">
             <div>
               <h3 class="more-projects-title">More Projects</h3>
-              <p class="more-projects-sub">ML experiments, algorithm visualisers and smaller builds.</p>
+              <p class="more-projects-sub">Backend, ML experiments, algorithm visualisers and smaller builds.</p>
             </div>
             <a class="code-link" href="https://github.com/mohakpurwar?tab=repositories" target="_blank" rel="noopener">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
@@ -591,6 +735,33 @@
           </div>
 
           <ul class="more-projects-grid">
+            <li data-aos="fade-up">
+              <article class="project-card">
+                <div class="project-card-media project-card-term" aria-hidden="true">
+                  <div class="term-bar"><span></span><span></span><span></span><em>compilerd</em></div>
+                  <pre class="term"><span class="t-p">routers/</span>
+&#9500;&#9472; goRouter.js   <span class="t-d">POST /api/go</span>
+&#9500;&#9472; phpRouter.js  <span class="t-d">POST /api/php</span>
+&#9492;&#9472; rRouter.js    <span class="t-d">POST /api/r</span>
+<span class="t-ok">&#10003;</span> tests for go, php, r</pre>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-card-kicker">Backend &middot; open source</p>
+                  <h4 class="project-card-title">compilerd: Code Execution Engine</h4>
+                  <p class="project-card-desc">Contributed to Kalvium's open-source code judge: added Go, PHP and R support (routers, controllers, services and tests), more test cases, and a React frontend for running code.</p>
+                  <ul class="tech-chips" aria-label="Tech stack">
+                    <li>Node.js</li>
+                    <li>Express</li>
+                    <li>React</li>
+                    <li>Testing</li>
+                  </ul>
+                  <div class="project-card-links">
+                    <a class="card-link" href="https://github.com/mohakpurwar/compilerd/commits?author=mohakpurwar" target="_blank" rel="noopener" aria-label="My compilerd commits on GitHub">My commits&nbsp;&#8599;</a>
+                  </div>
+                </div>
+              </article>
+            </li>
+
             <li data-aos="fade-up">
               <article class="project-card">
                 <div class="project-card-media">
@@ -884,7 +1055,7 @@
                   d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" />
               </svg></a>
 
-            <a href="mailto:mohakpurwar72@gmail.com" target="_blank" aria-label="My G mail"><svg id="GmailLogo"
+            <a href="mailto:er.mohakpurwar@gmail.com" target="_blank" aria-label="My G mail"><svg id="GmailLogo"
                 viewBox="0 0 512 512">
                 <path
                   d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z" />
@@ -914,10 +1085,64 @@
   <!-- footer ends here -->
 
   <script src="main.js"></script>
+  <script>
+    /* Footer eyes: replace the template's fixed-pixel, downward-biased pupil movement
+       with one that is centred and scales with the eye, so both eyes stay balanced. */
+    (function () {
+      if (typeof mouseMove === "function") window.removeEventListener("mousemove", mouseMove);
+      const pupils = Array.from(document.querySelectorAll(".footer-pupil"));
+      if (!pupils.length) return;
+      let raf = 0, px = 0, py = 0;
+      const apply = () => {
+        raf = 0;
+        const eye = pupils[0].parentElement.getBoundingClientRect().width || 50;
+        /* the eye opening is wide but short, so the pupil travels mostly sideways */
+        const t = `translate(${(px * eye * 0.16).toFixed(2)}px, ${(py * eye * 0.05).toFixed(2)}px)`;
+        pupils.forEach((p) => (p.style.transform = t));
+      };
+      window.addEventListener("pointermove", (e) => {
+        px = (e.clientX / innerWidth) * 2 - 1;
+        py = (e.clientY / innerHeight) * 2 - 1;
+        if (!raf) raf = requestAnimationFrame(apply);
+      }, { passive: true });
+      apply();
+    })();
+  </script>
 
   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.32/dist/lenis.min.js"></script>
   <script>
-    AOS.init();
+    // Scroll-in animations: a little slower and smoother, and played once per element.
+    if (window.AOS) {
+      AOS.init({ duration: 800, easing: "ease-out-cubic", once: true, offset: 60 });
+      document.documentElement.classList.add("aos-on");
+    }
+
+    // Inertial smooth scrolling for mouse wheels and trackpads; touch keeps native scrolling.
+    (function () {
+      const progress = document.getElementById("scroll-progress");
+      const setProgress = (y) => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress) progress.style.setProperty("--scroll", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+      };
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion || !window.Lenis) {
+        window.addEventListener("scroll", () => setProgress(window.scrollY), { passive: true });
+        return;
+      }
+      const lenis = new Lenis({ autoRaf: true, lerp: 0.09, anchors: { offset: -20 } });
+      window.lenis = lenis;
+      lenis.on("scroll", (e) => {
+        setProgress(e.scroll);
+        if (window.AOS) AOS.refresh();
+      });
+      // Back to top glides instead of jumping.
+      window.scrolltoTopfunction = () => lenis.scrollTo(0, { duration: 1.4 });
+      // Pause smooth scrolling while the mobile menu is open.
+      new MutationObserver(() => {
+        document.body.classList.contains("stopscrolling") ? lenis.stop() : lenis.start();
+      }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    })();
   </script>
 
   <script>
@@ -955,6 +1180,29 @@
       cursorInner.classList.toggle("hover", onTarget);
       cursorOuter.classList.toggle("hover", onTarget);
     });
+
+    // Nav avatar eyes follow the pointer (mouse or touch); when idle they glance around.
+    (function () {
+      const wrap = document.getElementById("nav-avatar-wrap");
+      if (!wrap) return;
+      const clamp = (v) => Math.max(-1, Math.min(1, v));
+      const look = (x, y) => {
+        wrap.style.setProperty("--eye-x", x.toFixed(3));
+        wrap.style.setProperty("--eye-y", y.toFixed(3));
+      };
+      let lastMove = 0;
+      window.addEventListener("pointermove", (e) => {
+        const r = wrap.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height * 0.62;
+        look(clamp((e.clientX - cx) / (window.innerWidth * 0.45)), clamp((e.clientY - cy) / (window.innerHeight * 0.5)));
+        lastMove = Date.now();
+      }, { passive: true });
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      setInterval(() => {
+        if (Date.now() - lastMove < 4000 || document.hidden) return;
+        look(Math.random() * 1.6 - 0.8, Math.random() * 1.2 - 0.3);
+      }, 2200);
+    })();
 
     // Footer year in words, e.g. 2026 -> "twentytwentysix"
     (function () {

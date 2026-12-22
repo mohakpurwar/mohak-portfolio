@@ -35,7 +35,7 @@ body {
 
 #backtotopbutton article,
 :root {
-    font-family: Whitney, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif
+    font-family: var(--font-body)
 }
 
 .eye,
@@ -87,6 +87,9 @@ html {
 
 :root {
     cursor: default;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --color-white: #fff;
     --color-black: #000;
     --color-dark-mode: #11111b;
@@ -111,7 +114,7 @@ html {
 .language-speak article,
 .navbar-tabs-ul li,
 .two-words article {
-    font-family: fira code
+    font-family: var(--font-mono)
 }
 
 ::-webkit-scrollbar {
@@ -984,7 +987,7 @@ noscript {
 .section-heading-article,
 .skills-heading-article {
     font-size: 3rem;
-    font-family: fira code;
+    font-family: var(--font-mono);
     font-weight: 500;
     background-image: linear-gradient(90deg, var(--static-heading-gradient-blue), var(--static-heading-gradient-pink));
     background-clip: text;
@@ -1748,7 +1751,7 @@ footer {
         font-weight: 600;
         position: relative;
         cursor: pointer;
-        font-family: fira code;
+        font-family: var(--font-mono);
         height: 30px;
         width: fit-content
     }
@@ -2067,7 +2070,7 @@ footer {
 }
 
 .tech-chips li {
-    font-family: fira code;
+    font-family: var(--font-mono);
     font-size: 1.25rem;
     line-height: 1;
     color: var(--color-ddd-color);
@@ -2129,7 +2132,7 @@ footer {
 }
 
 .more-projects-title {
-    font-family: fira code;
+    font-family: var(--font-mono);
     font-size: 3rem;
     font-weight: 600;
     background-image: linear-gradient(90deg, var(--static-heading-gradient-blue), var(--static-heading-gradient-pink));
@@ -2224,7 +2227,7 @@ footer {
 
 .term-bar em {
     font-style: normal;
-    font-family: fira code;
+    font-family: var(--font-mono);
     font-size: 1.2rem;
     color: #8b8b9e;
     margin-left: 8px
@@ -2234,7 +2237,7 @@ footer {
     flex: 1;
     margin: 0;
     padding: 14px 18px;
-    font-family: fira code, monospace;
+    font-family: var(--font-mono);
     font-size: 1.25rem;
     line-height: 1.75;
     color: #d6d6e7;
@@ -2263,7 +2266,7 @@ footer {
 }
 
 .project-card-kicker {
-    font-family: fira code;
+    font-family: var(--font-mono);
     font-size: 1.2rem;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -2379,7 +2382,7 @@ footer {
     gap: 8px;
     padding: 16px 24px;
     border-bottom: 1px solid var(--tech-stack-box-border-color);
-    font-family: fira code;
+    font-family: var(--font-mono);
     font-size: 1.35rem;
     color: gray
 }
@@ -2436,7 +2439,7 @@ footer {
 }
 
 .contact-step-count {
-    font-family: fira code;
+    font-family: var(--font-mono);
     font-size: 1.3rem;
     color: gray;
     margin-bottom: 26px
@@ -2448,7 +2451,7 @@ footer {
 }
 
 .contact-question {
-    font-family: fira code;
+    font-family: var(--font-mono);
     font-size: 2.6rem;
     font-weight: 600;
     line-height: 1.35;
@@ -2542,7 +2545,7 @@ footer {
     background: none;
     border: none;
     color: gray;
-    font-family: fira code;
+    font-family: var(--font-mono);
     font-size: 1.4rem;
     cursor: pointer;
     transition: color .2s
@@ -2713,7 +2716,7 @@ footer {
 }
 
 .done-title {
-    font-family: fira code;
+    font-family: var(--font-mono);
     font-size: 2.8rem;
     font-weight: 600;
     color: var(--color-white)
@@ -2898,4 +2901,423 @@ footer {
     .project-card:hover {
         transform: none
     }
+}
+
+/* ---------- grouped skills ---------- */
+.skill-group {
+    margin-top: 40px
+}
+
+.skill-group .tech-stack-wrapper {
+    margin-top: 10px
+}
+
+.tech-stack-box .skin-light,
+.light-mode .tech-stack-box .skin-dark {
+    display: none
+}
+
+.light-mode .tech-stack-box .skin-light {
+    display: block
+}
+
+.tech-stack-box img[src$=".svg"] {
+    width: 62%
+}
+
+/* ---------- project groups ---------- */
+.projects-group-title {
+    width: 100%;
+    padding: 0 50px;
+    margin-top: 40px;
+    font-family: var(--font-mono);
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--color-white)
+}
+
+.projects-group-title::before {
+    content: "// ";
+    color: var(--color-light-purple)
+}
+
+.project-boxes-devops {
+    padding-top: 30px
+}
+
+/* diagrams are squarer than screenshots: anchor them to the top-left, no rounded crop surprises */
+.image-div-diagram img {
+    top: 40px;
+    height: calc(100% - 40px)
+}
+
+@media screen and (max-width:998px) {
+    .image-div-diagram img {
+        top: 0;
+        height: 100%
+    }
+}
+
+@media screen and (max-width:768px) {
+    .projects-group-title {
+        padding: 0
+    }
+}
+
+/* ---------- nav avatar with moving eyes ---------- */
+/* The avatar PNG has transparent eye openings; the eyeballs sit behind it and move. */
+.nav-avatar-wrap {
+    position: relative;
+    display: block;
+    height: 100%;
+    aspect-ratio: 1;
+    flex-shrink: 0
+}
+
+.logo-top .nav-avatar-wrap img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%
+}
+
+.nav-eye {
+    position: absolute;
+    z-index: 1;
+    width: 10.5%;
+    height: 5.4%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 40%, #fbf8f5, #e2d9d2)
+}
+
+.nav-eye-left {
+    left: 42.2%;
+    top: 62.7%
+}
+
+.nav-eye-right {
+    left: 58.65%;
+    top: 62.5%
+}
+
+.nav-pupil {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 36%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #140c0a 0 32%, #7a4a2e 36% 68%, #4f2d1a 100%);
+    transform: translate(calc(-50% + var(--eye-x, 0) * 80%), calc(-50% + var(--eye-y, 0) * 22%));
+    transition: transform .12s ease-out
+}
+
+/* ---------- footer quote: same width as the navbar, bigger ---------- */
+.two-words {
+    width: 80%;
+    height: auto;
+    margin: 0 auto;
+    padding: 30px 0 24px
+}
+
+.two-words article {
+    font-size: clamp(2.6rem, 1.6vw + 1.6rem, 4.4rem);
+    line-height: 1.4;
+    text-align: center;
+    color: #cfcfd8
+}
+
+@media screen and (max-width:998px) {
+    .two-words {
+        width: 80%
+    }
+}
+
+
+/* ---------- typography ---------- */
+body {
+    font-family: var(--font-body)
+}
+
+#name,
+#work,
+.ProjectHeading,
+.project-card-title,
+.frontend-dev-heading,
+.choice-label {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em
+}
+
+#name,
+#work {
+    letter-spacing: -0.035em
+}
+
+.frontend-dev-heading {
+    letter-spacing: 0.02em
+}
+
+/* ---------- smooth scrolling (Lenis) ---------- */
+html.lenis {
+    scroll-behavior: auto
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-light-blue), var(--color-light-purple), var(--color-purple));
+    transform: scaleX(var(--scroll, 0));
+    transform-origin: left;
+    pointer-events: none
+}
+
+/* section underlines draw in as each heading scrolls into view */
+.sectionHeadingP {
+    transition: width 1s cubic-bezier(.22, 1, .36, 1) .25s
+}
+
+.aos-on [data-aos]:not(.aos-animate) .sectionHeadingP,
+.aos-on .section-heading[data-aos]:not(.aos-animate) .sectionHeadingP {
+    width: 0
+}
+
+/* the hero glow is decorative: never let it widen the page (tablets zoomed out because of it) */
+html,
+body {
+    overflow-x: clip
+}
+
+.landing-page-container {
+    position: relative;
+    overflow-x: clip
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sectionHeadingP {
+        transition: none
+    }
+
+    .scroll-progress {
+        display: none
+    }
+}
+
+.cta span,
+.code-link span {
+    white-space: nowrap
+}
+
+.project-buttons {
+    flex-wrap: wrap
+}
+
+/* ---------- nav avatar hides while the pointer is on the navbar ---------- */
+/* The navbar doesn't move, so this never flickers the way hovering the moving logo did. */
+.logo:hover {
+    transform: none
+}
+
+.logo-top {
+    transition: transform .6s cubic-bezier(.65, 0, .35, 1)
+}
+
+.navbar:hover .logo-top {
+    transform: translateY(115%)
+}
+
+/* ---------- footer: content never slides under the fixed navbar ---------- */
+footer {
+    background-color: #0b0b0b
+}
+
+.footer-background {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    z-index: 0
+}
+
+.footer-foreground {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+    padding-top: 140px;
+    z-index: 1
+}
+
+.two-words article {
+    color: #e6e6ef
+}
+
+/* shorter laptop screens: smaller avatar so the quote stays clear of the navbar */
+@media screen and (max-height: 860px) {
+    .footer-avatar-container {
+        --fa: 170px
+    }
+}
+
+@media screen and (max-height: 760px) {
+    .footer-avatar-container {
+        --fa: 130px
+    }
+
+    .two-words {
+        padding: 16px 0 10px
+    }
+
+    .getintouch-heading,
+    .logos {
+        height: 64px
+    }
+}
+
+
+/* ---------- footer eyes: each eye pinned to its hole in the avatar image ---------- */
+/* Hole centres measured from footer-avatar-mohak.png; sizes scale with the avatar width (--fa),
+   so both eyes stay centred at every screen size. */
+:where(.footer-avatar-container) {
+    --fa: 220px
+}
+
+.footer-avatar-container {
+    width: var(--fa)
+}
+
+.footer-avatar-face {
+    display: block;
+    inset: 0;
+    height: 100%;
+    padding: 0;
+    gap: 0
+}
+
+.footer-avatar-eye {
+    position: absolute;
+    width: calc(var(--fa) * .2);
+    height: calc(var(--fa) * .2);
+    transform: translate(-50%, -50%)
+}
+
+.footer-left-eye {
+    left: 35.34%;
+    top: 51.78%
+}
+
+.footer-right-eye {
+    left: 65.63%;
+    top: 51.49%
+}
+
+.footer-pupil {
+    width: calc(var(--fa) * .085);
+    height: calc(var(--fa) * .085);
+    border-width: calc(var(--fa) * .02);
+    transition: transform .12s linear
+}
+
+.footer-avatar-eye::before {
+    left: 30%;
+    top: 34%
+}
+
+/* ---------- light mode: stronger, bolder text ---------- */
+.light-mode {
+    --static-heading-gradient-blue: #0b6b6b;
+    --static-heading-gradient-pink: #b83a72
+}
+
+.light-mode body,
+.light-mode #info-para,
+.light-mode .about-info p,
+.light-mode .contact-intro,
+.light-mode .done-text {
+    font-weight: 500
+}
+
+.light-mode .ProjectDescription,
+.light-mode .project-card-desc,
+.light-mode .more-projects-sub,
+.light-mode .choice-sub,
+.light-mode .contact-note,
+.light-mode .contact-step-count,
+.light-mode .contact-back,
+.light-mode .contact-card-bar {
+    color: #3a3a46;
+    font-weight: 500
+}
+
+.light-mode .navbar-tabs-ul a,
+.light-mode .mobile-navbar-tabs-ul a {
+    font-weight: 600
+}
+
+.light-mode .section-heading-article,
+.light-mode .more-projects-title,
+.light-mode .frontend-dev-heading,
+.light-mode .projects-group-title,
+.light-mode .ProjectHeading,
+.light-mode .project-card-title {
+    font-weight: 700
+}
+
+.light-mode .tech-chips li,
+.light-mode .contact-summary span {
+    color: #1f1f2a;
+    font-weight: 600;
+    border-color: #cfc8bf;
+    background: rgba(128, 0, 255, .07)
+}
+
+.light-mode .tooltip {
+    color: #111
+}
+
+.light-mode .cta span,
+.light-mode .contact-question .prompt {
+    color: #1d63a8;
+    font-weight: 700
+}
+
+.light-mode .cta svg {
+    stroke: #1d63a8
+}
+
+.light-mode .cta:hover span {
+    color: #fff
+}
+
+.light-mode .cta:hover svg {
+    stroke: #fff
+}
+
+.light-mode .project-card-kicker {
+    color: #8a2aa3;
+    font-weight: 700
+}
+
+.light-mode .code-link,
+.light-mode .card-link {
+    font-weight: 700;
+    border-color: #cfc8bf
+}
+
+.light-mode .email-row input::placeholder {
+    color: #6b6b78
+}
+
+/* light mode: the CTA's resting circle was dark navy behind dark-blue text */
+.light-mode .cta::before {
+    background: rgba(124, 58, 237, .16)
+}
+
+.light-mode .cta:hover::before {
+    background: #2b2f4e
 }

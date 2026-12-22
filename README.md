@@ -8,9 +8,11 @@ My work is guided by a commitment to **simple content structure, clean design pa
 
 ## 🌟 Professional Experience & Focus
 
-My experience includes a **Software Development Engineer (SDE) internship at UIDAI (Aadhar)**, and I am currently applying my skills as a **Software Engineer (SE) at Bank of America**.
+I'm an **SDE at Bank of America**, working on **DevOps and cloud**. Before that I was an **SDE intern at UIDAI (Aadhaar)**, doing full-stack development in Python across the backend and databases.
 
-I focus on building creative software and websites, tackling complex problems with clean, efficient code. I enjoy coding solutions from scratch and bringing ideas to a tangible reality in the browser.
+My focus is backend services and the infrastructure that runs them: Docker, Kubernetes, AWS, CI/CD pipelines and Linux, with Java, Python and Node.js on PostgreSQL, MongoDB and Redis.
+
+Related repos: [DevOps-Project](https://github.com/mohakpurwar/DevOps-Project) (URL shortener on Kubernetes and Amazon EKS with a full CI/CD pipeline) and [web-server-using-docker](https://github.com/mohakpurwar/web-server-using-docker) (hardened nginx image that serves this site).
 
 ## 🛠️ Tech Stack
 
@@ -23,6 +25,7 @@ This project is built using the following technologies:
 | **Contact form** | [FormSubmit](https://formsubmit.co) AJAX endpoint (no backend, no API key) |
 | **Deployment** | Vercel |
 | **Other Tools** | Git, Figma |
+| **Skill icons** | [Devicon](https://devicon.dev) (MIT) in `src/svg/skills/` |
 
 ## 🌐 Live Demo
 
@@ -46,12 +49,12 @@ There is no build step.
 
 ## ✉️ Contact Form
 
-The `</Contact>` section asks two questions (Recruiter or Stalker? Hire or just connect?) and then an email address. `contact.js` posts the answers to FormSubmit, which emails them to `mohakpurwar72@gmail.com`.
+The `</Contact>` section asks two questions (Recruiter or Stalker? Hire or just connect?) and then an email address. `contact.js` posts the answers to FormSubmit, which emails them to `er.mohakpurwar@gmail.com`.
 
 One-time setup after deploying:
 
 1. Open the live site and send the form once.
-2. FormSubmit emails an **Activate Form** link to `mohakpurwar72@gmail.com`. Click it.
+2. FormSubmit emails an **Activate Form** link to `er.mohakpurwar@gmail.com`. Click it.
 3. Every submission after that arrives as a normal email, and replying goes straight to the visitor.
 
 Optional: the activation email also gives a random string. Put it in place of the address in `CONTACT_ENDPOINT` (top of `contact.js`) to keep the email out of the page source.

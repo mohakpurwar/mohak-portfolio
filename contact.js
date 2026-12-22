@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var CONTACT_EMAIL = "mohakpurwar72@gmail.com";
+  var CONTACT_EMAIL = "er.mohakpurwar@gmail.com";
   var CONTACT_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
   var REQUEST_TIMEOUT_MS = 15000;
 
