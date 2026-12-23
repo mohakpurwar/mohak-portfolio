@@ -1,22 +1,20 @@
 /*
- * Contact form: 2 quick questions + email, sent to Mohak's inbox through FormSubmit
- * (https://formsubmit.co). No backend or API key needed. One-time setup:
+ * Contact form: 2 quick questions + email, sent to Mohak's inbox through Web3Forms
+ * (https://web3forms.com). Free (250 messages a month), no backend.
  *
- *   1. Open the live site and send the form once.
- *   2. FormSubmit emails CONTACT_EMAIL an "Activate Form" link. Click it.
- *   3. Done. Every submission after that lands in the inbox.
- * Optional: FormSubmit's activation email also gives a random string. Put it in
- * place of the address in CONTACT_ENDPOINT to keep the email out of the page source.
+ * Setup: get an access key at https://web3forms.com (enter your email, the key
+ * arrives by mail) and paste it into WEB3FORMS_KEY below. Until it's set, the
+ * form offers a pre-filled email link instead of sending.
  */
 (function () {
   "use strict";
 
   var CONTACT_EMAIL = "er.mohakpurwar@gmail.com";
 
-  var CONTACT_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
+  var WEB3FORMS_KEY = "4e347bb7-1c21-4013-91b3-17c57833a02f";
+  var CONTACT_ENDPOINT = "https://api.web3forms.com/submit";
 
-  /* FormSubmit can be slow to answer, so wait long enough before giving up. */
-  var REQUEST_TIMEOUT_MS = 90000;
+  var REQUEST_TIMEOUT_MS = 30000;
   var SLOW_NOTICE_MS = 6000;
 
   var form = document.getElementById("contact-form");
@@ -140,15 +138,7 @@
     form.classList.add("is-complete");
     doneText.textContent = "";
 
-    if (kind === "activate") {
-      setProgress(3, false);
-      doneIcon.textContent = "!";
-      doneIcon.classList.add("is-warn");
-      doneTitle.textContent = "Almost there";
-      doneText.textContent = "This form needs a one-time activation. Mohak: open the FormSubmit email in " +
-        CONTACT_EMAIL + ", click \u201cActivate Form\u201d, then send again.";
-      resumeLink.hidden = true;
-    } else {
+    {
       setProgress(3, true);
       doneIcon.textContent = "\u2713";
       doneIcon.classList.remove("is-warn");
@@ -169,7 +159,7 @@
     var card = form.closest(".contact-card") || form;
     if (window.lenis) window.lenis.scrollTo(card, { offset: -120, duration: 0.8 });
     else card.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (kind !== "activate") showToast("Message sent successfully");
+    showToast("Message sent successfully");
   }
 
   // Small confirmation pill at the bottom of the screen, gone after 4 s.
@@ -201,36 +191,36 @@
     showStep(1, true);
   }
 
-  function sendViaFormSubmit(email) {
-    var body = new URLSearchParams({
-      "Who are you?": answers.who,
-      "Hire or just connect?": answers.intent,
-      email: email,
-      "Sent from": window.location.href,
-      _replyto: email,
-      _subject: subjectLine(),
-      _template: "table",
-      _captcha: "false"
-    });
+  function sendViaWeb3Forms(email) {
+    if (!WEB3FORMS_KEY) return Promise.reject(new Error("Web3Forms access key not set"));
     var controller = typeof AbortController === "function" ? new AbortController() : null;
     var timer = setTimeout(function () { if (controller) controller.abort(); }, REQUEST_TIMEOUT_MS);
-    // FormSubmit delivers the email but its reply often can't be read by the
-    // browser (it fails the cross-origin check), which used to show an error even
-    // though the message arrived. "no-cors" sends the same request and resolves as
-    // soon as FormSubmit answers at all, so an answer means the message got there.
     return fetch(CONTACT_ENDPOINT, {
       method: "POST",
-      mode: "no-cors",
-      body: body,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: subjectLine(),
+        from_name: "Portfolio contact form",
+        replyto: email,
+        "Who are you?": answers.who,
+        "Hire or just connect?": answers.intent,
+        "Their email": email,
+        "Sent from": window.location.href,
+        botcheck: ""
+      }),
       signal: controller ? controller.signal : undefined
-    }).then(function () {
-      clearTimeout(timer);
-      return "sent";
-    }, function (err) {
-      clearTimeout(timer);
-      // No answer at all (offline, or our own time limit).
-      var e = new Error("unconfirmed"); e.unconfirmed = true; e.cause = err; throw e;
-    });
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          clearTimeout(timer);
+          if (res.ok && data.success === true) return "sent";
+          throw new Error((data.body && data.body.message) || data.message || "Request failed");
+        });
+      }, function (err) {
+        clearTimeout(timer);
+        throw err;
+      });
   }
 
   function send(email) {
@@ -239,17 +229,13 @@
       if (sending) errorEl.textContent = "Still sending, hang on\u2026";
     }, SLOW_NOTICE_MS);
 
-    sendViaFormSubmit(email)
+    sendViaWeb3Forms(email)
       .then(function (kind) {
         clearError();
         showDone(kind, email);
       })
       .catch(function (err) {
-        if (err && err.unconfirmed) {
-          showError("It may have gone through, but the mail service didn't confirm it. If you don't hear back within a day,", mailtoFallback(email), "email me directly");
-        } else {
-          showError("Couldn't send that right now.", mailtoFallback(email));
-        }
+        showError("Couldn't send that right now.", mailtoFallback(email));
       })
       .then(function () {
         clearTimeout(slowTimer);

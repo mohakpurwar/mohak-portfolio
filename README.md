@@ -49,9 +49,9 @@ There is no build step.
 
 ## ✉️ Contact Form
 
-Two quick questions (Recruiter / Stalker, then Hire / Just connect) and an email address, delivered to Mohak's inbox through [FormSubmit](https://formsubmit.co). No backend or API key.
+Two quick questions (Recruiter / Stalker, then Hire / Just connect) and an email address, delivered to Mohak's inbox through [Web3Forms](https://web3forms.com) (free, 250 messages a month, no backend).
 
-One-time setup: send the form once from the live site, then click **Activate Form** in the email FormSubmit sends to `er.mohakpurwar@gmail.com`.
+Setup: get an access key at <https://web3forms.com> for `er.mohakpurwar@gmail.com` and paste it into `WEB3FORMS_KEY` at the top of `contact.js`.
 
 ## ➕ Adding a Project
 
