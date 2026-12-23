@@ -49,17 +49,9 @@ There is no build step.
 
 ## ✉️ Contact Form
 
-The `</Contact>` section asks two questions (Recruiter or Stalker? Hire or just connect?) and then an email address. `contact.js` posts the answers to FormSubmit, which emails them to `er.mohakpurwar@gmail.com`.
+Two quick questions (Recruiter / Stalker, then Hire / Just connect) and an email address, delivered to Mohak's inbox through [FormSubmit](https://formsubmit.co). No backend or API key.
 
-One-time setup after deploying:
-
-1. Open the live site and send the form once.
-2. FormSubmit emails an **Activate Form** link to `er.mohakpurwar@gmail.com`. Click it.
-3. Every submission after that arrives as a normal email, and replying goes straight to the visitor.
-
-Optional: the activation email also gives a random string. Put it in place of the address in `CONTACT_ENDPOINT` (top of `contact.js`) to keep the email out of the page source.
-
-If FormSubmit can't be reached, the form shows a pre-filled `mailto:` link so the message still gets through.
+One-time setup: send the form once from the live site, then click **Activate Form** in the email FormSubmit sends to `er.mohakpurwar@gmail.com`.
 
 ## ➕ Adding a Project
 

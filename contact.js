@@ -1,12 +1,10 @@
 /*
  * Contact form: 2 quick questions + email, sent to Mohak's inbox through FormSubmit
- * (https://formsubmit.co). No backend or API key needed.
+ * (https://formsubmit.co). No backend or API key needed. One-time setup:
  *
- * One-time setup after deploying:
  *   1. Open the live site and send the form once.
  *   2. FormSubmit emails CONTACT_EMAIL an "Activate Form" link. Click it.
  *   3. Done. Every submission after that lands in the inbox.
- * Faster option: set WEB3FORMS_KEY below (see the note there).
  * Optional: FormSubmit's activation email also gives a random string. Put it in
  * place of the address in CONTACT_ENDPOINT to keep the email out of the page source.
  */
@@ -14,13 +12,8 @@
   "use strict";
 
   var CONTACT_EMAIL = "er.mohakpurwar@gmail.com";
-  var CONTACT_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
 
-  /* Web3Forms (recommended): free and much faster than FormSubmit.
-     Get a key at https://web3forms.com (enter your email, the key arrives by mail)
-     and paste it here. While it is empty, the form falls back to FormSubmit. */
-  var WEB3FORMS_KEY = "";
-  var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  var CONTACT_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
 
   /* FormSubmit can take 20-40 s to answer, so wait long enough before giving up. */
   var REQUEST_TIMEOUT_MS = 45000;
@@ -183,37 +176,10 @@
     showStep(1, true);
   }
 
-  function send(email) {
-    setSending(true);
-    var slowTimer = setTimeout(function () {
-      if (sending) errorEl.textContent = "Still sending, this can take up to half a minute\u2026";
-    }, SLOW_NOTICE_MS);
-    var useWeb3 = !!WEB3FORMS_KEY;
-    var payload = useWeb3 ? {
-      access_key: WEB3FORMS_KEY,
-      subject: subjectLine(),
-      from_name: "Portfolio contact form",
-      replyto: email,
-      "Who are you?": answers.who,
-      "Hire or just connect?": answers.intent,
-      email: email,
-      "Sent from": window.location.href,
-      botcheck: ""
-    } : {
-      "Who are you?": answers.who,
-      "Hire or just connect?": answers.intent,
-      email: email,
-      "Sent from": window.location.href,
-      _replyto: email,
-      _subject: subjectLine(),
-      _template: "table",
-      _captcha: "false"
-    };
-
+  function postJSON(url, payload, timeoutMs) {
     var controller = typeof AbortController === "function" ? new AbortController() : null;
-    var timer = setTimeout(function () { if (controller) controller.abort(); }, REQUEST_TIMEOUT_MS);
-
-    fetch(useWeb3 ? WEB3FORMS_ENDPOINT : CONTACT_ENDPOINT, {
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, timeoutMs);
+    return fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
@@ -222,26 +188,49 @@
       .then(function (res) {
         return res.json()
           .catch(function () { return {}; })
-          .then(function (data) { return { ok: res.ok, data: data || {} }; });
+          .then(function (data) { return { status: res.status, ok: res.ok, data: data || {} }; });
       })
-      .then(function (result) {
-        var success = result.data.success === true || result.data.success === "true";
-        var message = String(result.data.message || "");
-        if (result.ok && success) {
-          clearError();
-          showDone("sent", email);
-        } else if (/activat/i.test(message)) {
-          showDone("activate", email);
-        } else {
-          throw new Error(message || "Request failed");
-        }
+      .then(function (r) { clearTimeout(timer); return r; },
+            function (e) { clearTimeout(timer); throw e; });
+  }
+
+  function isSuccess(r) {
+    return r.ok && (r.data.success === true || r.data.success === "true");
+  }
+
+  function sendViaFormSubmit(email) {
+    return postJSON(CONTACT_ENDPOINT, {
+      "Who are you?": answers.who,
+      "Hire or just connect?": answers.intent,
+      email: email,
+      "Sent from": window.location.href,
+      _replyto: email,
+      _subject: subjectLine(),
+      _template: "table",
+      _captcha: "false"
+    }, REQUEST_TIMEOUT_MS).then(function (r) {
+      if (isSuccess(r)) return "sent";
+      if (/activat/i.test(String(r.data.message || ""))) return "activate";
+      throw new Error(r.data.message || "Request failed");
+    });
+  }
+
+  function send(email) {
+    setSending(true);
+    var slowTimer = setTimeout(function () {
+      if (sending) errorEl.textContent = "Still sending, hang on\u2026";
+    }, SLOW_NOTICE_MS);
+
+    sendViaFormSubmit(email)
+      .then(function (kind) {
+        clearError();
+        showDone(kind, email);
       })
       .catch(function () {
         showError("Couldn't send that right now.", mailtoFallback(email));
       })
       .then(function () {
         clearTimeout(slowTimer);
-        clearTimeout(timer);
         setSending(false);
       });
   }
