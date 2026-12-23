@@ -152,7 +152,7 @@
       setProgress(3, true);
       doneIcon.textContent = "\u2713";
       doneIcon.classList.remove("is-warn");
-      doneTitle.textContent = "Message sent!";
+      doneTitle.textContent = "Sent successfully!";
       var template = REPLIES[answers.who + "|" + answers.intent] || "Thanks! I'll reply at {email}.";
       var parts = template.split("{email}");
       doneText.appendChild(document.createTextNode(parts[0]));
@@ -165,7 +165,32 @@
 
     doneEl.hidden = false;
     live.textContent = doneTitle.textContent + " " + doneText.textContent;
-    doneEl.focus();
+    doneEl.focus({ preventScroll: true });
+    var card = form.closest(".contact-card") || form;
+    if (window.lenis) window.lenis.scrollTo(card, { offset: -120, duration: 0.8 });
+    else card.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (kind !== "activate") showToast("Message sent successfully");
+  }
+
+  // Small confirmation pill at the bottom of the screen, gone after 4 s.
+  var toastTimer = null;
+  function showToast(message) {
+    var toast = document.getElementById("contact-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "contact-toast";
+      toast.className = "contact-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = '<span class="contact-toast-icon" aria-hidden="true">\u2713</span>';
+    toast.appendChild(document.createTextNode(message));
+    toast.classList.remove("is-visible");
+    void toast.offsetWidth; // restart the animation
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("is-visible"); }, 4000);
   }
 
   function reset() {

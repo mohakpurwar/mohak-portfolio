@@ -3338,3 +3338,57 @@ select {
 .term-bar em {
     font-family: var(--font-code)
 }
+
+/* ---------- contact: clearer "sent" confirmation ---------- */
+.form-shell.is-complete .done-check:not(.is-warn),
+.is-complete .done-check:not(.is-warn) {
+    animation: doneCheckPop .55s cubic-bezier(.34, 1.56, .64, 1) both
+}
+
+@keyframes doneCheckPop {
+    0% { transform: scale(.3); opacity: 0 }
+    100% { transform: scale(1); opacity: 1 }
+}
+
+.contact-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px 12px 14px;
+    border-radius: 999px;
+    background: #16a34a;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    white-space: nowrap;
+    transform: translate(-50%, 140%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .45s cubic-bezier(.34, 1.4, .64, 1), opacity .3s ease
+}
+
+.contact-toast.is-visible {
+    transform: translate(-50%, 0);
+    opacity: 1
+}
+
+.contact-toast-icon {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .22);
+    font-size: 1.3rem
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-complete .done-check:not(.is-warn) { animation: none }
+    .contact-toast { transition: opacity .2s }
+}
