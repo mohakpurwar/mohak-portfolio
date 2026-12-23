@@ -15,8 +15,8 @@
 
   var CONTACT_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
 
-  /* FormSubmit can take 20-40 s to answer, so wait long enough before giving up. */
-  var REQUEST_TIMEOUT_MS = 45000;
+  /* FormSubmit can be slow to answer, so wait long enough before giving up. */
+  var REQUEST_TIMEOUT_MS = 90000;
   var SLOW_NOTICE_MS = 6000;
 
   var form = document.getElementById("contact-form");
@@ -104,13 +104,13 @@
     emailInput.removeAttribute("aria-invalid");
   }
 
-  function showError(text, mailtoHref) {
+  function showError(text, mailtoHref, linkText) {
     errorEl.textContent = text;
     if (mailtoHref) {
       errorEl.appendChild(document.createTextNode(" "));
       var a = document.createElement("a");
       a.href = mailtoHref;
-      a.textContent = "Email me directly";
+      a.textContent = linkText || "Email me directly";
       errorEl.appendChild(a);
       errorEl.appendChild(document.createTextNode(" (your answers are pre-filled)."));
     }
@@ -201,30 +201,8 @@
     showStep(1, true);
   }
 
-  function postJSON(url, payload, timeoutMs) {
-    var controller = typeof AbortController === "function" ? new AbortController() : null;
-    var timer = setTimeout(function () { if (controller) controller.abort(); }, timeoutMs);
-    return fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
-      signal: controller ? controller.signal : undefined
-    })
-      .then(function (res) {
-        return res.json()
-          .catch(function () { return {}; })
-          .then(function (data) { return { status: res.status, ok: res.ok, data: data || {} }; });
-      })
-      .then(function (r) { clearTimeout(timer); return r; },
-            function (e) { clearTimeout(timer); throw e; });
-  }
-
-  function isSuccess(r) {
-    return r.ok && (r.data.success === true || r.data.success === "true");
-  }
-
   function sendViaFormSubmit(email) {
-    return postJSON(CONTACT_ENDPOINT, {
+    var body = new URLSearchParams({
       "Who are you?": answers.who,
       "Hire or just connect?": answers.intent,
       email: email,
@@ -233,10 +211,25 @@
       _subject: subjectLine(),
       _template: "table",
       _captcha: "false"
-    }, REQUEST_TIMEOUT_MS).then(function (r) {
-      if (isSuccess(r)) return "sent";
-      if (/activat/i.test(String(r.data.message || ""))) return "activate";
-      throw new Error(r.data.message || "Request failed");
+    });
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, REQUEST_TIMEOUT_MS);
+    // FormSubmit delivers the email but its reply often can't be read by the
+    // browser (it fails the cross-origin check), which used to show an error even
+    // though the message arrived. "no-cors" sends the same request and resolves as
+    // soon as FormSubmit answers at all, so an answer means the message got there.
+    return fetch(CONTACT_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      body: body,
+      signal: controller ? controller.signal : undefined
+    }).then(function () {
+      clearTimeout(timer);
+      return "sent";
+    }, function (err) {
+      clearTimeout(timer);
+      // No answer at all (offline, or our own time limit).
+      var e = new Error("unconfirmed"); e.unconfirmed = true; e.cause = err; throw e;
     });
   }
 
@@ -251,8 +244,12 @@
         clearError();
         showDone(kind, email);
       })
-      .catch(function () {
-        showError("Couldn't send that right now.", mailtoFallback(email));
+      .catch(function (err) {
+        if (err && err.unconfirmed) {
+          showError("It may have gone through, but the mail service didn't confirm it. If you don't hear back within a day,", mailtoFallback(email), "email me directly");
+        } else {
+          showError("Couldn't send that right now.", mailtoFallback(email));
+        }
       })
       .then(function () {
         clearTimeout(slowTimer);
